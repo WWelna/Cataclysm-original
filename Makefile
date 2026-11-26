@@ -3,7 +3,7 @@
 # DEBUG is best turned on if you plan to debug in gdb -- please do!
 # PROFILE is for use with gprof or a similar program -- don't bother generally
 #WARNINGS = -Wall -Wextra -Wno-switch -Wno-sign-compare -Wno-missing-braces -Wno-unused-parameter -Wno-char-subscripts
-#DEBUG = -g
+DEBUG = -g -fsanitize=address
 #PROFILE = -pg
 OTHERS = -O3
 
@@ -15,11 +15,11 @@ TARGET = cataclysm
 OS  = $(shell uname -o)
 CXX = g++
 
-CFLAGS = $(WARNINGS) $(DEBUG) $(PROFILE) $(OTHERS)
+CFLAGS = -std=c++98 $(WARNINGS) $(DEBUG) $(PROFILE) $(OTHERS)
 
 ifeq ($(OS), Msys)
 LDFLAGS = -static -lpdcurses
-else 
+else
 LDFLAGS = -lncurses
 endif
 
@@ -31,7 +31,7 @@ all: $(TARGET)
 	@
 
 $(TARGET): $(ODIR) $(DDIR) $(OBJS)
-	$(CXX) -o $(TARGET) $(CFLAGS) $(OBJS) $(LDFLAGS) 
+	$(CXX) -o $(TARGET) $(CFLAGS) $(OBJS) $(LDFLAGS)
 
 $(ODIR):
 	mkdir $(ODIR)

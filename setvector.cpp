@@ -62,22 +62,21 @@ void setvector(std::vector<std::string> &vec, ... )
  va_list ap;
  va_start(ap, vec);
  char *tmp;
- while (tmp = (char *)va_arg(ap, int))
+ while ((tmp = va_arg(ap, char *))) // while (tmp = (char *)va_arg(ap, int))
   vec.push_back((std::string)(tmp));
  va_end(ap);
 }
-
 
 template <class T> void setvec(std::vector<T> &vec, ... )
 {
  va_list ap;
  va_start(ap, vec);
  T tmp;
- while (tmp = (T)va_arg(ap, int))
+ while (tmp = (T)va_arg(ap, T))
   vec.push_back(tmp);
  va_end(ap);
 }
- 
+
 void setvector(std::vector<pl_flag> &vec, ... )
 {
  va_list ap;
@@ -120,16 +119,16 @@ void setvector(std::vector<moncat_id> &vec, ... )
 
 void setvector(std::vector<style_move> &vec, ... )
 {
- va_list ap;
- va_start(ap, vec);
- char *tmpname;
- technique_id tmptech;
- int tmplevel;
+    va_list ap;
+    va_start(ap, vec);
+    const char *tmpname;
+    technique_id tmptech;
+    int tmplevel;
 
- while (tmpname = (char *)va_arg(ap, int)) {
-  tmptech = (technique_id)va_arg(ap, int);
-  tmplevel = (int)va_arg(ap, int);
-  vec.push_back( style_move(tmpname, tmptech, tmplevel) );
- }
- va_end(ap);
+    while ((tmpname = va_arg(ap, const char *))) { // while (tmpname = (char *)va_arg(ap, int)) {
+        tmptech = (technique_id)va_arg(ap, int);
+        tmplevel = (int)va_arg(ap, int);
+        vec.push_back(style_move(tmpname, tmptech, tmplevel));
+    }
+    va_end(ap);
 }
